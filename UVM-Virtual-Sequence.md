@@ -6,6 +6,7 @@ Virtual sequencer controls other sequencers. It is not attached to any driver an
 
 ![uvm drawio](https://user-images.githubusercontent.com/113421192/198197735-00c1bb5b-c49d-41c4-b787-105918ef58a0.png)
 
+![uvm drawio (1)](https://user-images.githubusercontent.com/113421192/198198929-54a579c0-368b-49b4-9dda-b6465f980fc5.png)
 
 
 
