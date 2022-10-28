@@ -42,7 +42,11 @@ Basically virtual sequencer is a container that contains pointers for all the ph
 
 Even in the test also we have a new object called virtual sequence, earlier test used to contain direct instances for sequence, but now test contains virtual sequence and virtual sequence contains several sequences and virtual sequencer. We are going to declare the instances of sequence along with instances of physical sequencer handles, so since above show diagram contains two sequencer, even our virtual sequence will also contain handles for those two sequencers along with that the virtual sequence will also contain virtual sequencer.  
 
+* **Examples:**  
 
+Without virtual sequence and virtual sequencer.  
+
+With virtual sequence and without a virtual sequencer
 
   
  
