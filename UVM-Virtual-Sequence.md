@@ -35,11 +35,11 @@ Let us consider a simple case where we are integrating two such blocks: two sequ
 So, this can be achieved by using a virtual sequencer and virtual sequences. Another way of doing it is to call the sequence’s start method explicitly from the top-level test by passing the sequencer to the start method.  
 
  
-![uvmzz drawio (1)](https://user-images.githubusercontent.com/113421192/198685133-44b3d1d2-2c82-477f-a7a3-87604eb4f38b.png)  
+![uvmzz drawio (3)](https://user-images.githubusercontent.com/113421192/198845088-dff8f842-6c97-479f-b65d-3b1849866c9e.png) 
 
 Since now we need to make use of the virtual sequence and virtual sequencer, there will be some changes in the environment and test structure. Earlier the environment used to contain agents now along with agents it contains additional component like virtual sequencer. 
    
-Basically virtual sequencer is a container that contains pointers for all the physical sequencers, so as shown in the above diagram in our environment there are two physical sequencers that is Seqr_A and Seqr_B. 
+Basically virtual sequencer is a container that contains pointers for all the physical sequencers, so as shown in the above diagram in our environment there are two physical sequencers. 
 
 Even in the test also we have a new object called virtual sequence, earlier test used to contain direct instances for sequence, but now test contains virtual sequence, virtual sequence contains several sequences and virtual sequencer. 
   
@@ -126,7 +126,7 @@ Now lets see the code for the Environment class which instantiates Virtual Seque
     endclass  
   
 
-In the above Environment class i.e. “Environment”, Virtual Sequencer is instantiated & built along with Agents i.e. “a1” & “a2”. Sequencer handles are also assigned in the connect_phase(). Usage of a flexible & handy feature of UVM i.e. “m_sequencer” is being shown which by default points to the UVM Sequencer derived from the uvm_sequencer.   
+In the above Environment class i.e. “Environment", Virtual Sequencer is instantiated & built along with Agents i.e. `a1` & `a2`. Sequencer handles are also assigned in the connect_phase(). Usage of a flexible & handy feature of UVM i.e. `m_sequencer` is being shown which by default points to the UVM Sequencer derived from the uvm_sequencer.   
 
 Let's see how the Virtual Sequence is started on the Virtual Sequencer from the Test
   
@@ -151,7 +151,7 @@ Let's see how the Virtual Sequence is started on the Virtual Sequencer from the 
     v_seq_h.start(env.v_seqr_h);  
     phase.drop_objection(this);  
     endtask  
-   endclass  
+    endclass  
 
 In the Test class i.e. “Test”, both Environment & Virtual Sequence i.e. “Environment” & “virtual sequence” are instantiated and created. Finally Virtual Sequence is started on the Virtual Sequencer which exists inside the Environment.  
 So that’s how, the Virtual Sequence can be implemented using in UVM.
