@@ -40,18 +40,18 @@ Basically virtual sequencer is a container that contains pointers for all the ph
 Even in the test also we have a new object called virtual sequence, earlier test used to contain direct instances for sequence, but now test contains virtual sequence, virtual sequence contains several sequences and virtual sequencer. We are going to declare the instances of sequence along with instances of physical sequencer handles, so since above show diagram contains two sequencer, even our virtual sequence will also contain handles for those two sequencers along with that the virtual sequence will also contain virtual sequencer.  
 
 * **Examples:**  
-     //Virtual sequencer  
+     
+      //Virtual sequencer  
    
-     class virtual_sequencer extends uvm_sequencer#(uvm_sequence_item);  
-      `uvm_component_utils(virtual_sequencer)  
-       uvm_sequencer#(transaction) seq1_h;  
-       uvm_sequencer#(transaction) seq2_h;  
-   
-    function new(string name="virtual_sequencer",uvm_component parent=null);  
+      class virtual_sequencer extends uvm_sequencer#(uvm_sequence_item);  
+       `uvm_component_utils(virtual_sequencer)  
+        uvm_sequencer#(transaction) seq1_h;  
+        uvm_sequencer#(transaction) seq2_h;  
+     function new(string name="virtual_sequencer",uvm_component parent=null);  
         super.new(name,parent);  
      endfunction  
   
-    endclass  
+     endclass  
  
 Virtual_Sequencer class is declared by extending the uvm_sequencer. Sequencer handles are also declared inside it.  
 Virtual Sequencer is the part of the Environment. Virtual Sequencer contains the handles of the target Sequencers i.e. & which are physically located inside the Agents. These Sequencers handles assignment will be done during connect phase of the Environment class.
