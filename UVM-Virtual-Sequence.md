@@ -151,7 +151,7 @@ Let's see how the virtual sequence is started on the virtual sequencer from the 
     endtask  
     endclass  
 
-In the test class i.e. “test”, both Environment & Virtual Sequence i.e. “environment” & “virtual sequence” are instantiated and created. Finally virtual sequence is started on the virtual sequencer which exists inside the Environment.  
+In the test class i.e. “test”, both environment & virtual sequence i.e. “environment” & “virtual sequence” are instantiated and created. Finally virtual sequence is started on the virtual sequencer which exists inside the Environment.  
 So that’s how, the virtual sequence can be implemented using in UVM.
   
  
