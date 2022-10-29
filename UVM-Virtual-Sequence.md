@@ -157,6 +157,6 @@ So that’s how, the virtual sequence can be implemented using in UVM.
  
 * **Output:**  
    
-![vir_op drawio](https://user-images.githubusercontent.com/113421192/198845750-01019d7d-c1b0-4f3d-923a-bbff874d9d63.png)
+![vir_op drawio (1)](https://user-images.githubusercontent.com/113421192/198845842-6eeb2b13-9cb0-473d-88e9-5698c6f6a8a2.png)
 
 
