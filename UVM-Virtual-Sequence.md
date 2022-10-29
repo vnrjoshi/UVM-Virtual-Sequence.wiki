@@ -40,95 +40,7 @@ Basically virtual sequencer is a container that contains pointers for all the ph
 Even in the test also we have a new object called virtual sequence, earlier test used to contain direct instances for sequence, but now test contains virtual sequence, virtual sequence contains several sequences and virtual sequencer. We are going to declare the instances of sequence along with instances of physical sequencer handles, so since above show diagram contains two sequencer, even our virtual sequence will also contain handles for those two sequencers along with that the virtual sequence will also contain virtual sequencer.  
 
 * **Examples:**  
-
-`include "uvm_macros.svh"  
-  import uvm_pkg::*;  
-    
-   class transaction extends uvm_sequence_item;  
-     rand bit [3:0] a;  
-     rand bit [3:0] b;  
-          bit [4:0] y;  
-    
-    `uvm_object_utils_begin(transaction)  
-   `uvm_field_int(a,UVM_DEFAULT)  
-   `uvm_field_int(b,UVM_DEFAULT)  
-    `uvm_field_int(y,UVM_DEFAULT)  
-    `uvm_object_utils_end  
-   
-    function new(input string name="transaction");  
-      super.new(name);  
-    endfunction  
-   
-  endclass : transaction  
-   
-   
-  class sequence1 extends uvm_sequence#(transaction);  
-    `uvm_object_utils(sequence1)  
-   
-    function new(input string name="sequence1");  
-      super.new(name);  
-    endfunction  
-   
-    virtual task pre_body();  
-    `uvm_info("SEQ1","Pre-Body",UVM_MEDIUM)  
-  endtask  
-   
-  virtual task body();  
-    `uvm_info("SEQ1","Body",UVM_MEDIUM)  
-  `uvm_do(req)  
-  req.print();  
-  endtask  
-   
-  virtual task post_body();  
-  `uvm_info("SEQ1","Post-Body",UVM_MEDIUM)  
-  endtask   
-endclass  
-   
-  class sequence2 extends uvm_sequence#(transaction);  
-    `uvm_object_utils(sequence2)  
-   
-    function new(input string name="sequence2");  
-      super.new(name);  
-    endfunction  
-   
-    virtual task pre_body();  
-    `uvm_info("SEQ2","Pre-Body",UVM_MEDIUM)  
-  endtask  
-   
-  virtual task body();  
-  `uvm_info("SEQ2","Body",UVM_MEDIUM)  
-  endtask  
-   
-  virtual task post_body();  
-  `uvm_info("SEQ2","Post-Body",UVM_MEDIUM)  
-  endtask  
-   
-  endclass  
-   
-   
-  class driver extends uvm_driver#(transaction);   
-    `uvm_component_utils(driver)  
-   
-    transaction t;  
-   
-    function new(input string name="driver",uvm_component parent = null);  
-      super.new(name,parent);  
-    endfunction  
-   
-    virtual function void build_phase(uvm_phase phase);  
-     super.build_phase(phase);  
-     t=transaction::type_id::create("t");  
-   endfunction  
-   
-   virtual task run_phase(uvm_phase phase);  
-   forever begin  
-seq_item_port.get_next_item(t);  
-   
-     seq_item_port.item_done();  
-      end  
-    endtask  
-   
-  endclass :driver  
+  //Virtual sequencer  
    
   class virtual_sequencer extends uvm_sequencer#(uvm_sequence_item);  
       `uvm_component_utils(virtual_sequencer)  
@@ -140,93 +52,61 @@ seq_item_port.get_next_item(t);
      endfunction  
   
  endclass  
+ 
+Virtual_Sequencer class is declared by extending the uvm_sequencer. Sequencer handles are also declared inside it.  
+Virtual Sequencer is the part of the Environment. Virtual Sequencer contains the handles of the target Sequencers i.e. & which are physically located inside the Agents. These Sequencers handles assignment will be done during connect phase of the Environment class.
+
+
+Now lets see the implementation of the Virtual Sequence. Virtual Sequence will be extended by uvm_sequence.  
+
+  //Virtual sequence  
   
+   class virtual_sequence extends uvm_sequence#(uvm_sequence_item);  
+    
+    `uvm_object_utils(virtual_sequence)  
+    virtual_sequencer v_seqr_h;  
+    
+    function new(input string name="virtual_sequence");  
+      super.new(name);  
+     endfunction  
+    
+     uvm_sequencer#(transaction) seqr1_h;  
+     uvm_sequencer#(transaction) seqr2_h;  
   
- class virtual_sequence extends uvm_sequence#(uvm_sequence_item);  
-  
-   `uvm_object_utils(virtual_sequence)  
-   virtual_sequencer v_seqr_h;  
-  
-   function new(input string name="virtual_sequence");  
-     super.new(name);  
-   endfunction  
-  
-   uvm_sequencer#(transaction) seqr1_h;  
-   uvm_sequencer#(transaction) seqr2_h;  
-  
-   sequence1 s1;  
-   sequence2 s2;  
-   task body();  
+     sequence1 s1;  
+     sequence2 s2;  
+     task body();  
      if(!$cast(v_seqr_h,m_sequencer))  
        `uvm_error(get_full_name(),"Virtual sequencer pointer casting failed")  
   
      seqr1_h = v_seqr_h.seq1_h;  
      seqr2_h = v_seqr_h.seq2_h;  
-s1=sequence1::type_id::create("s1");  
-     s2=sequence2::type_id::create("s2");  
-     repeat(2) begin  
-       s1.start(seqr1_h);  
-       s2.start(seqr2_h);  
-     end  
-  
-   endtask  
-  
- endclass  
- /*  
- class virtual_sequence extends virtual_sequence_base;  
-   sequence1 s1;  
-   sequence2 s2;  
-  
-   task body();  
-     super.body;  
      s1=sequence1::type_id::create("s1");  
      s2=sequence2::type_id::create("s2");  
      repeat(2) begin  
        s1.start(seqr1_h);  
        s2.start(seqr2_h);  
      end  
+  
    endtask  
+  
+   endclass  
+ 
+Virtual Sequence is located outside the Environment class & it is created in the run_phase() method of the Test. The Virtual Sequence is designed to run on the Virtual Sequencer & Virtual Sequence also gets the handles of the Sequencers from the Virtual Sequencer. 
+  
+Now lets see the code for the Environment class which instantiates Virtual Sequencer as well as the Agents.  
 
- endclass  
- */  
- class agent extends uvm_agent;  
-  
-   `uvm_component_utils(agent)  
-   driver d;  
-  
-   uvm_sequencer #(transaction) s_h;  
-   //uvm_sequencer #(transaction) s2_h;  
-  
-   function new(string name="agent",uvm_component parent=null);  
+   //Environment class
+ 
+   class environment extends uvm_env;  
+    `uvm_component_utils(environment)  
+   agent a1,a2;  
+   virtual_sequencer v_seqr_h;  
+   function new(string name="environment",uvm_component parent=null);  
      super.new(name,parent);  
    endfunction  
-  
-   virtual function void build_phase(uvm_phase phase);  
-                        super.build_phase(phase);  
-   d=driver::type_id::create("d",this);  
-   s_h=uvm_sequencer#(transaction)::type_id::create("s_h",this);  
-   //s2_h=uvm_sequencer#(transaction)::type_id::create("s2_h",this);  
- endfunction  
-  
- virtual function void connect_phase(uvm_phase phase);  
- super.connect_phase(phase);  
- d.seq_item_port.connect(s_h.seq_item_export);  
- //d.seq_item_port.connect(s2_h.seq_item_export);  
- endfunction  
-  
- endclass  
-  
-  
- class environment extends uvm_env;  
-  
-    `uvm_component_utils(environment)  
-    agent a1,a2;  
-    virtual_sequencer v_seqr_h;  
-    function new(string name="environment",uvm_component parent=null);  
-      super.new(name,parent);  
-    endfunction  
 
-    virtual function void build_phase(uvm_phase phase);  
+   virtual function void build_phase(uvm_phase phase);  
      super.build_phase(phase);  
      a1=agent::type_id::create("a1",this);  
      a2=agent::type_id::create("a2",this);  
@@ -240,41 +120,36 @@ s1=sequence1::type_id::create("s1");
   
   endclass  
   
-  class test extends uvm_test;  
-    `uvm_component_utils(test)  
+
+In the above Environment class i.e. “Environment”, Virtual Sequencer is instantiated & built along with Agents i.e. “a1” & “a2”. Sequencer handles are also assigned in the connect_phase(). Usage of a flexible & handy feature of UVM i.e. “m_sequencer” is being shown which by default points to the UVM Sequencer derived from the uvm_sequencer.   
+
+Let's see how the Virtual Sequence is started on the Virtual Sequencer from the Test
   
-   // sequence1 s1;  
-//sequence2 s2;  
-    environment env;  
-    virtual_sequence v_seq_h;  
-    function new(string name="test",uvm_component parent=null);  
-      super.new(name,parent);  
+     //Test class  
+
+     class test extends uvm_test;  
+      `uvm_component_utils(test)  
+     environment env;  
+     virtual_sequence v_seq_h;  
+     function new(string name="test",uvm_component parent=null);  
+     super.new(name,parent);  
+     endfunction  
+  
+     virtual function void build_phase(uvm_phase phase);  
+     super.build_phase(phase);  
+     env = environment::type_id::create("env",this);   
+     v_seq_h=virtual_sequence::type_id::create("v_seq_h");  
     endfunction  
   
-    virtual function void build_phase(uvm_phase phase);  
-    super.build_phase(phase);  
-    env = environment::type_id::create("env",this);  
-    //s=sequence1::type_id::create("s");  
-    v_seq_h=virtual_sequence::type_id::create("v_seq_h");  
-  endfunction  
-  
-  virtual task run_phase(uvm_phase phase);  
-  phase.raise_objection(this);  
-  
-  v_seq_h.start(env.v_seqr_h);  
-  
-  phase.drop_objection(this);  
-  endtask  
-  
-  endclass  
-  
-  module tb;  
-  initial begin  
-    run_test("test");  
-  end   
-  endmodule  
- 
+    virtual task run_phase(uvm_phase phase);  
+    phase.raise_objection(this);  
+    v_seq_h.start(env.v_seqr_h);  
+    phase.drop_objection(this);  
+    endtask  
+   endclass  
 
+In the Test class i.e. “Test”, both Environment & Virtual Sequence i.e. “Environment” & “virtual sequence” are instantiated and created. Finally Virtual Sequence is started on the Virtual Sequencer which exists inside the Environment.  
+So that’s how, the Virtual Sequence can be implemented using in UVM.
   
  
 
