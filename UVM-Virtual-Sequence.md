@@ -53,11 +53,11 @@ We are going to declare the instances of sequence along with instances of physic
        `uvm_component_utils(virtual_sequencer)  
         uvm_sequencer#(transaction) seq1_h;  
         uvm_sequencer#(transaction) seq2_h;  
-     function new(string name="virtual_sequencer",uvm_component parent=null);  
+      function new(string name="virtual_sequencer",uvm_component parent=null);  
         super.new(name,parent);  
-     endfunction  
+       endfunction  
   
-     endclass  
+       endclass  
  
 Virtual_Sequencer class is declared by extending the uvm_sequencer. Sequencer handles are also declared inside it.  
 Virtual Sequencer is the part of the Environment. Virtual Sequencer contains the handles of the target Sequencers i.e. & which are physically located inside the Agents. These Sequencers handles assignment will be done during connect phase of the Environment class.
@@ -157,4 +157,4 @@ In the Test class i.e. “Test”, both Environment & Virtual Sequence i.e. “E
 So that’s how, the Virtual Sequence can be implemented using in UVM.
   
  
-
+* **Output:**
