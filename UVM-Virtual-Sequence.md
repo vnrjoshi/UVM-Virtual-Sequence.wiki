@@ -7,11 +7,11 @@ A virtual sequencer is used in the stimulus generation process to allow a single
 Virtual sequence invokes sequences only on virtual sequencer
 * Can also work as stand alone.  
 
-virtual sequence is usually executed on the virtual sequencer which has handles to real sequencers. It is recommended to use a virtual sequencer if you have multiple agents and stimulus coordination is required.  
+Virtual sequence is usually executed on the virtual sequencer which has handles to real sequencers. It is recommended to use a virtual sequencer if you have multiple agents and stimulus coordination is required.  
   
 * **Why are the virtual_sequence and virtual_sequencer named virtual?**
 
-System Verilog has virtual methods, virtual interfaces, and virtual classes. “virtual” keyword is common in all of them. But, virtual_sequence and virtual_sequencer do not require any virtual keyword. UVM does not have uvm_virtual_sequence and uvm_virtual_sequencer as base classes. A virtual sequence is derived from uvm_sequence. A virtual_sequencer is derived from uvm_sequencer as a base class.
+System Verilog has virtual methods, virtual interfaces, and virtual classes. “virtual” keyword is common in all of them. But, virtual_sequence and virtual_sequencer do not require any virtual keyword. UVM does not have uvm_virtual_sequence and `uvm_virtual_sequencer` as base classes. A virtual sequence is derived from `uvm_sequence`. A virtual_sequencer is derived from uvm_sequencer as a base class.
 
 Virtual sequencer controls other sequencers. It is not attached to any driver and can not process any sequence_items too. Hence, it is named virtual. 
 
