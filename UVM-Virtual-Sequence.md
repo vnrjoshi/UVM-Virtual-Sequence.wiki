@@ -34,7 +34,7 @@ Let us consider a simple case where we are integrating two such blocks: two sequ
 
 So, this can be achieved by using a virtual sequencer and virtual sequences. Another way of doing it is to call the sequence’s start method explicitly from the top-level test by passing the sequencer to the start method.  
 
-![virtual seq drawio](https://user-images.githubusercontent.com/113421192/198940485-acc4bda5-7ef6-4b6f-9138-bcdf32d7679c.png)g)
+![virtual seq drawio](https://user-images.githubusercontent.com/113421192/198940485-acc4bda5-7ef6-4b6f-9138-bcdf32d7679c.png) 
  
 Since now we need to make use of the virtual sequence and virtual sequencer, there will be some changes in the environment and test structure. Earlier the environment used to contain agents now along with agents it contains additional component like virtual sequencer. 
    
