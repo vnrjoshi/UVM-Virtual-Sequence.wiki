@@ -2,7 +2,7 @@
 A virtual sequencer is used in the stimulus generation process to allow a single sequence to control activity via several agents.  
 * It is not attached to any driver.  
 * Does not process items itself.
-* Has references to multiple sequencers in an agent env.  
+* Has references to multiple sequencers in an agent environment.  
 
 Virtual sequence invokes sequences only on virtual sequencer
 * Can also work as stand alone.  
