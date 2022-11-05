@@ -8,7 +8,7 @@ In `TLM Put`, we have seen the scenario, where data sent to the consumer is exec
 UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when the producer needs to provide two put implementation ports.   
 
 
-**Sample code:**  
+* **Sample code:**  
 
     `uvm_put_imp_decl (_1)
     `uvm_put_imp_decl (_2)
@@ -36,7 +36,7 @@ When the macros are called, UVM will create two new classes by the name **uvm_pu
  
 ![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
 
-**Example:**   
+* **Example:**   
 
 Lets first create Producer A and Producer B.  
 
@@ -161,3 +161,6 @@ Environment will have all the three component instantiations, and connect produc
       pB.send.connect(c.put_imp2);
     endfunction
     endclass
+
+  
+* **Output:**
