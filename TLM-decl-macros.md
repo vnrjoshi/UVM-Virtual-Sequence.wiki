@@ -133,4 +133,31 @@ Now lets create consumer
  
          endclass
 
-Environment will have all the three component instantiations, and connect producer A with consumer **put_imp1** port, while producer B will be connected to consumer **put_imp2**
+Environment will have all the three component instantiations, and connect producer A with consumer **put_imp1** port, while producer B will be connected to consumer **put_imp2**.  
+
+      //Environment
+  
+     class environment extends uvm_env;
+     `uvm_component_utils(environment)
+  
+     prodA pA;
+     prodB pB;
+     consumer c;
+    
+     function new(string name = "environment", uvm_component parent = null);
+      super.new(name, parent);
+     endfunction
+  
+     virtual function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      pA = prodA::type_id::create("pA",this);
+      pB = prodB::type_id::create("pB",this);
+      c = consumer::type_id::create("c", this);
+    endfunction
+  
+     virtual function void connect_phase(uvm_phase phase);
+      super.connect_phase(phase);
+      pA.send.connect(c.put_imp1);
+      pB.send.connect(c.put_imp2);
+    endfunction
+    endclass
