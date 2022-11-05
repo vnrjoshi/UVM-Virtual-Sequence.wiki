@@ -32,7 +32,7 @@ UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when t
 * `uvm_put_imp` class used consumer should have the argument passed to the macro appended to it.  
 * `put()` function/task should also have an argument.  
   
-When the macros are called, UVM will create two new classes by the name uvm_put_imp_1 and uvm_put_imp_2. That is the reason why we have to append the argument to `uvm_put_imp` when trying to create an object. Even the `put()` method defined in those classes has the argument appended to it. we can give any names as the argument instead of _1 and _2, but need to use the same afterward also.
+When the macros are called, UVM will create two new classes by the name **uvm_put_imp_1** and **uvm_put_imp_2**. That is the reason why we have to append the argument to `uvm_put_imp` when trying to create an object. Even the `put()` method defined in those classes has the argument appended to it. we can give any names as the argument instead of _1 and _2, but need to use the same afterward also.
  
 ![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
 
@@ -98,6 +98,7 @@ Lets first create Producer A and Producer B.
         
         endclass  
 
+Now lets create consumer  
 
          `uvm_blocking_put_imp_decl (_1)  //should declare outside the class
          `uvm_blocking_put_imp_decl (_2)
@@ -131,3 +132,5 @@ Lets first create Producer A and Producer B.
          endfunction
  
          endclass
+
+Environment will have all the three component instantiations, and connect producer A with consumer **put_imp1** port, while producer B will be connected to consumer **put_imp2**
