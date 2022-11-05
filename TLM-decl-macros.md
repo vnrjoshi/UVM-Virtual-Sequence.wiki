@@ -28,7 +28,7 @@ UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when t
      endclass
 
 **Note:**    
-* ``uvm_put_imp_decl` should be outside the class.  
+* `'uvm_put_imp_decl` should be outside the class.  
 * `uvm_put_imp` class used consumer should have the argument passed to the macro appended to it.  
 * `put()` function/task should also have an argument.  
   
@@ -96,4 +96,38 @@ Lets first create Producer A and Producer B.
         end
         endtask
         
-        endclass
+        endclass  
+
+
+         `uvm_blocking_put_imp_decl (_1)  //should declare outside the class
+         `uvm_blocking_put_imp_decl (_2)
+ 
+         //Consumer
+   
+         class consumer extends uvm_component;
+         `uvm_component_utils(consumer)
+ 
+          uvm_blocking_put_imp_1 #(packet, consumer) put_imp1;
+          uvm_blocking_put_imp_2 #(packet, consumer) put_imp2;
+   
+          function new(string name = "consumer", uvm_component parent = null);
+           super.new(name, parent);
+          endfunction
+ 
+          virtual function void build_phase(uvm_phase phase);
+           super.build_phase(phase);
+          put_imp1=new("put_imp1", this);
+          put_imp2=new("put_imp2", this);
+          endfunction
+
+          function void put_1(packet pkt);
+           `uvm_info("CONS" , "packet received from put_1", UVM_LOW)
+           pkt.print();
+          endfunction
+  
+          function void put_2(packet pkt);
+           `uvm_info("CONS" , "packet received from put_2", UVM_LOW)
+           pkt.print();
+         endfunction
+ 
+         endclass
