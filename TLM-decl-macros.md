@@ -1,14 +1,19 @@
+
+# TLM decl macros
+
 In `TLM Put`, we have seen the scenario, where data sent to the consumer is executed using the `put()` method. Let us consider the case where there are two producers A and B connected to consumer export. Then, any data object sent by either producer A or producer B will be received by the consumer and operated upon by the same `put()` method. If there's a need to be able to process them separately, you would need to have two separate `put()` methods.  
 
 ![TLM1 drawio](https://user-images.githubusercontent.com/113421192/200131612-6642316e-ce45-4414-93c4-58230b88e230.png)  
 
 UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when the producer needs to provide two put implementation ports.   
+
+
 **Sample code:**  
 
     `uvm_put_imp_decl (_1)
     `uvm_put_imp_decl (_2)
 
-     class consumer #() extends uvm_component
+     class consumer extends uvm_component
       uvm_put_imp_1 (packet, consumer) put_imp1;
       uvm_put_imp_2(packet, consumer) put_imp2;
 
@@ -21,5 +26,14 @@ UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when t
      endfunction
 
      endclass
+
+**Note:**    
+* ``uvm_put_imp_decl` should be outside the class.  
+* `uvm_put_imp` class used consumer should have the argument passed to the macro appended to it.  
+* `put()` function/task should also have an argument.  
   
+When the macros are called, UVM will create two new classes by the name uvm_put_imp_1 and uvm_put_imp_2. That is the reason why we have to append the argument to `uvm_put_imp` when trying to create an object. Even the `put()` method defined in those classes has the argument appended to it. we can give any names as the argument instead of _1 and _2, but need to use the same afterward also.
+ 
 ![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
+
+**Example:** 
