@@ -2,9 +2,8 @@ In `TLM Put`, we have seen the scenario, where data sent to the consumer is exec
 
 ![TLM1 drawio](https://user-images.githubusercontent.com/113421192/200131612-6642316e-ce45-4414-93c4-58230b88e230.png)  
 
-UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when the producer needs to provide two put implementation ports. `uvm_put_imp_decl()` should be outside the class.
-
-![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
+UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when the producer needs to provide two put implementation ports.   
+**Sample code:**  
 
     `uvm_put_imp_decl (_1)
     `uvm_put_imp_decl (_2)
@@ -23,4 +22,4 @@ UVM provides us with the `uvm_*_put_imp_decl ()` macro to deal with cases when t
 
      endclass
   
-  
+![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
