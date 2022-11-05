@@ -169,4 +169,4 @@ The environment will have all three component instantiations, and connect produc
 
 ![output1 drawio (1)](https://user-images.githubusercontent.com/113421192/200136162-ea516921-cf0f-4fd4-afb8-32208d2ecc65.png)
 
-As we can see in the output that the producer B sent a packet to the consumer i.e., a='he, b='hd, and c='h0, and now the consumer received a packet from put_2 i.e., a='he, b='hd, and c='h0. Producer A sent a packet to the consumer i.e., a='h9, b='h0, and c='h0, and now the consumer received a packet from put_2 i.e., a='h9, b='h0, and c='h0.
+As we can see in the output that the producer B sent a packet to the consumer i.e., a='he, b='hd, and c='h0, and now the consumer received a packet from put_2 i.e., a='he, b='hd, and c='h0. Producer A sent a packet to the consumer i.e., a='h9, b='h0, and c='h0, and now the consumer received a packet from put_1 i.e., a='h9, b='h0, and c='h0.
