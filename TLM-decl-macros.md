@@ -100,7 +100,7 @@ Let's first create Producer A and Producer B.
 
 Now let's us create consumer  
 
-         `uvm_blocking_put_imp_decl (_1)  //should outside the class
+         `uvm_blocking_put_imp_decl (_1)  //should be outside the class
          `uvm_blocking_put_imp_decl (_2)
  
          //Consumer
