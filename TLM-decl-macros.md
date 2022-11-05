@@ -36,4 +36,64 @@ When the macros are called, UVM will create two new classes by the name uvm_put_
  
 ![TLM1 drawio (2)](https://user-images.githubusercontent.com/113421192/200131828-ff8a5081-dbdb-429c-8683-f107fb8ae937.png)  
 
-**Example:** 
+**Example:**   
+
+Lets first create Producer A and Producer B.  
+
+         //Producer A  
+   
+        class prodA extends uvm_component;   
+        `uvm_component_utils(prodA)  
+   
+        uvm_blocking_put_port #(packet) send;  
+        packet pkt;
+   
+        function new(string name = "prodA", uvm_component parent = null);
+         super.new(name, parent);
+        endfunction
+   
+        virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+        send=new("send",this);
+        endfunction
+ 
+        virtual task run_phase(uvm_phase phase);
+        repeat(2) begin
+         pkt=packet::type_id::create("pkt");
+         assert(pkt.randomize());
+         `uvm_info("prodA", "packet sent to consumer", UVM_LOW)
+         pkt.print();
+         send.put(pkt);
+        end
+        endtask
+        
+        endclass
+
+        //Producer A  
+   
+        class prodB extends uvm_component;   
+        `uvm_component_utils(prodB)  
+   
+        uvm_blocking_put_port #(packet) send;  
+        packet pkt;
+   
+        function new(string name = "prodB", uvm_component parent = null);
+         super.new(name, parent);
+        endfunction
+   
+        virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+        send=new("send",this);
+        endfunction
+ 
+        virtual task run_phase(uvm_phase phase);
+        repeat(2) begin
+         pkt=packet::type_id::create("pkt");
+         assert(pkt.randomize());
+         `uvm_info("prodB", "packet sent to consumer", UVM_LOW)
+         pkt.print();
+         send.put(pkt);
+        end
+        endtask
+        
+        endclass
